@@ -70,21 +70,7 @@ def missing_skills(candidate, jd_skills):
 
 @st.cache_data
 def load_resume_data():
-    candidate_paths = [
-        "data/Resume.csv",
-        "archive (3)/Resume/Resume.csv",
-        "Resume.csv",
-        "ranked_candidates.csv",
-    ]
-    for path in candidate_paths:
-        try:
-            df = pd.read_csv(path, engine="python", on_bad_lines="skip")
-            return df
-        except FileNotFoundError:
-            continue
-    raise FileNotFoundError(
-        "No resume data file found. Place Resume.csv in a data folder or provide one of: data/Resume.csv, archive (3)/Resume/Resume.csv, Resume.csv, ranked_candidates.csv"
-    )
+    return pd.read_csv("Resume_small.csv", engine="python", on_bad_lines="skip")
 
 
 def apply_theme(theme):

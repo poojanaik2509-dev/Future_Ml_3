@@ -68,13 +68,13 @@ def missing_skills(candidate, jd_skills):
     return sorted(set(jd_skills) - set(candidate))
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_data
 def load_resume_data():
     candidate_paths = [
+        "data/Resume.csv",
         "archive (3)/Resume/Resume.csv",
         "Resume.csv",
         "ranked_candidates.csv",
-        "data/Resume_small.csv",
     ]
     for path in candidate_paths:
         try:
@@ -84,10 +84,54 @@ def load_resume_data():
             continue
     raise FileNotFoundError(
         "No resume data file found. Place Resume.csv in a data folder or provide one of: data/Resume.csv, archive (3)/Resume/Resume.csv, Resume.csv, ranked_candidates.csv"
-)
+    )
+
+
+def apply_theme(theme):
+    if theme == "Dark":
+        css = """
+        <style>
+            .stApp, .css-18e3th9, .css-1v3fvcr {
+                background: #0f172a !important;
+                color: #f8fafc !important;
+            }
+            .stSidebar {
+                background: #111827 !important;
+                color: #f8fafc !important;
+            }
+            .stButton>button {
+                background: linear-gradient(90deg, #2563eb 0%, #4f46e5 100%) !important;
+                color: white !important;
+            }
+            .stDataFrame table {
+                color: #e2e8f0 !important;
+            }
+        </style>
+        """
+    else:
+        css = """
+        <style>
+            .stApp, .css-18e3th9, .css-1v3fvcr {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+            .stSidebar {
+                background: #f8fafc !important;
+                color: #0f172a !important;
+            }
+            .stButton>button {
+                background: linear-gradient(90deg, #2563eb 0%, #4f46e5 100%) !important;
+                color: white !important;
+            }
+        </style>
+        """
+    st.markdown(css, unsafe_allow_html=True)
 
 
 st.set_page_config(page_title="Resume Screening System", layout="wide")
+
+theme = st.sidebar.selectbox("Theme", ["Light", "Dark"], index=1)
+apply_theme(theme)
 
 st.title("Resume Screening System")
 st.markdown(
